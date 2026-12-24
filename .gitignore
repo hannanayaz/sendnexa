@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets.*
+credentials.*
+
+# Node / Build artifacts (if any tooling is used locally)
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+
+# Logs & Debug output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary & local files
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
+.vercel/
