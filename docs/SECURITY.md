@@ -1,44 +1,26 @@
-# Security Policy
+# SendNexa — Security Overview
 
-Security is taken seriously across the **SendNexa** platform and this public showcase repository.
-
-This document outlines general responsible security practices and how to report a potential vulnerability. It intentionally does not disclose internal security mechanisms, infrastructure configurations, or proprietary controls.
+Security and tenant isolation are core design principles in **SendNexa**. This document summarizes our public security posture at a high level.
 
 ---
 
-## Responsible Security Practices
+## 1. Authentication & Tenant Isolation
+- **Session-Protected Dashboard:** All workspace routes require authenticated Supabase sessions enforced at the server request boundary.
+- **Row-Level Security (RLS):** Workspace data—including contacts, lists, segments, templates, campaigns, and billing records—is isolated per user workspace at the database layer.
+- **Least-Privilege Service Access:** Elevated server-side operations are strictly limited to trusted backend handlers such as signed webhook processors and background campaign workers.
 
-- **Official Platform Integrations:** Messaging is built on the official **Meta WhatsApp Cloud API**, and subscription billing is handled through **Razorpay** rather than processing payment card details directly.
-- **Managed Infrastructure:** Authentication and data persistence rely on **Supabase**, while web application hosting is managed on **Vercel**.
-- **Public Showcase Separation:** This public GitHub repository contains only product documentation and presentation materials. Production source code, credentials, environment files, database schemas, and internal operational notes are strictly excluded.
-- **Secret Hygiene:** No API keys, access tokens, webhook secrets, passwords, or customer information are stored in this repository.
+## 2. Credential & Token Protection
+- **Encrypted Integration Tokens:** WhatsApp Business API access tokens are encrypted at rest using authenticated symmetric encryption (AES-256-GCM) before storage and are never exposed to the browser.
+- **Server-Only Secrets:** Razorpay API secrets, webhook signing secrets, encryption keys, and database service credentials live exclusively in server-side environment variables.
 
----
+## 3. Webhook Verification & Idempotency
+- **Cryptographic Signature Checks:** Every incoming Meta WhatsApp webhook and Razorpay billing webhook is verified against its raw request body using **HMAC-SHA256** and timing-safe comparison before any payload is processed.
+- **Replay & Duplicate Protection:** Webhook events are deduplicated atomically so network retries from Meta or Razorpay never double-process billing state or corrupt message delivery statuses.
+- **Environment Isolation:** Payment processing enforces strict separation between Test Mode and Live Mode credentials and events.
 
-## Reporting a Vulnerability
+## 4. Billing & Entitlement Integrity
+- **Server-Side Enforcement:** Trial eligibility (one 5-day trial per account), contact allowance caps, and active subscription checks are enforced authoritatively on the server—never trusted from client UI state.
+- **Non-Destructive Expiry:** Failed payments never activate a plan or remove an existing active plan, and expired workspaces transition to read-only mode without deleting customer data.
 
-If you believe you have discovered a security vulnerability affecting **SendNexa** (`https://sendnexa.vercel.app`), please report it responsibly and **do not** disclose details in a public GitHub issue.
-
-**Security Contact:** _[Verified security contact email to be added by the project owner]_
-
-Until a dedicated security email address is published above, please avoid posting exploit details, credentials, or personal data publicly. You may open a non-sensitive inquiry via [GitHub Issues](https://github.com/hannanayaz/sendnexa/issues) requesting a private channel to share a security report.
-
-### Helpful Details to Include in a Private Report
-
-- A clear description of the issue and potential impact.
-- The affected URL or high-level product area.
-- Steps required to reproduce the behavior (without accessing other users' data).
-- Any relevant screenshots or proof-of-concept details, redacted of sensitive data.
-
-### Responsible Disclosure Guidelines
-
-- Do not access, modify, or exfiltrate data that does not belong to you.
-- Do not disrupt service availability or perform destructive testing against production systems.
-- Allow reasonable time for the issue to be investigated and addressed before any public discussion.
-
----
-
-## Supported Scope
-
-- Public product website: `https://sendnexa.vercel.app`
-- This showcase repository: `https://github.com/hannanayaz/sendnexa`
+## Reporting a Security Issue
+If you discover a potential security vulnerability in [https://sendnexa.vercel.app](https://sendnexa.vercel.app), please report it responsibly by contacting the SendNexa team via the support email listed on the live website's legal pages rather than opening a public issue.

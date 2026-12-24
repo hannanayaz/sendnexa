@@ -1,162 +1,151 @@
-<p align="center">
-  <img src="assets/sendnexa-banner.svg" alt="SendNexa — Smarter WhatsApp Campaigns." width="100%" />
+﻿<div align="center">
+
+<a href="https://sendnexa.vercel.app">
+  <img src="./assets/sendnexa-banner.png" alt="SendNexa â€” Smarter WhatsApp Campaigns." width="100%" />
+</a>
+
+<br />
+
+<h3>Smarter WhatsApp Campaigns.</h3>
+
+<p>
+  <strong>SendNexa</strong> is a production WhatsApp Business messaging and campaign management SaaS built on the official <strong>Meta WhatsApp Business Cloud API</strong>â€”designed for organizing opt-in contacts, managing Meta-approved templates, executing immediate or scheduled campaigns, and tracking real-time delivery performance.
 </p>
 
-<h3 align="center">A production-launched WhatsApp Marketing SaaS built on the Meta WhatsApp Cloud API.</h3>
-
-<p align="center">
-  <a href="https://sendnexa.vercel.app"><strong>Visit Live Website &rarr;</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="docs/FEATURES.md">Explore Features</a>
-  &nbsp;&middot;&nbsp;
-  <a href="docs/ARCHITECTURE.md">Architecture Overview</a>
-  &nbsp;&middot;&nbsp;
-  <a href="docs/SECURITY.md">Security</a>
+<p>
+  <a href="https://sendnexa.vercel.app">
+    <img src="https://img.shields.io/badge/Live%20App-sendnexa.vercel.app-FEBD19?style=for-the-badge&logo=vercel&logoColor=06141B" alt="Live App" />
+  </a>
+  <img src="https://img.shields.io/badge/Status-Production%20Live-16A34A?style=for-the-badge" alt="Production Live" />
+  <img src="https://img.shields.io/badge/Next.js-16.4-06141B?style=for-the-badge&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/WhatsApp-Cloud%20API-1D59BB?style=for-the-badge&logo=whatsapp&logoColor=FFFFFF" alt="WhatsApp Cloud API" />
+  <img src="https://img.shields.io/badge/Billing-Razorpay-11212D?style=for-the-badge&logo=razorpay&logoColor=76B9FF" alt="Razorpay" />
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Production%20Launched-F5B700?style=flat-square&logoColor=081426&labelColor=0D213D" alt="Status: Production Launched" />
-  <img src="https://img.shields.io/badge/Category-WhatsApp%20Marketing%20SaaS-E2E8F0?style=flat-square&labelColor=0D213D" alt="Category: WhatsApp Marketing SaaS" />
-  <img src="https://img.shields.io/badge/Platform-Meta%20WhatsApp%20Cloud%20API-E2E8F0?style=flat-square&labelColor=0D213D" alt="Platform: Meta WhatsApp Cloud API" />
-  <img src="https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-E2E8F0?style=flat-square&labelColor=0D213D" alt="License: Proprietary" />
+<p>
+  <a href="https://sendnexa.vercel.app"><strong>Visit Live Application</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="./docs/FEATURES.md">Features</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./docs/ARCHITECTURE.md">Architecture</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./docs/SECURITY.md">Security</a>
 </p>
 
----
-
-> **Note:** This repository is the **official public showcase and documentation repository** for SendNexa. It does **not** contain the proprietary production application source code, API routes, database schemas, or environment configuration.
+</div>
 
 ---
 
-## Overview
+## Why SendNexa?
 
-**SendNexa** is a web-based WhatsApp Marketing SaaS platform designed to help businesses plan, manage, and deliver structured WhatsApp marketing campaigns through the official Meta WhatsApp Business Platform.
+Running compliant WhatsApp marketing at scale is unnecessarily fragmented for most businesses: teams juggle messy spreadsheets, inconsistent phone number formats, manual Meta template submissions, and opaque third-party messaging markups.
 
-- **Live Website:** [https://sendnexa.vercel.app](https://sendnexa.vercel.app)
-- **Repository:** [https://github.com/hannanayaz/sendnexa](https://github.com/hannanayaz/sendnexa)
-- **Status:** Production launched
-- **License:** Proprietary — All Rights Reserved
-
----
-
-## The Problem SendNexa Solves
-
-Running business outreach on WhatsApp often breaks down when teams rely on manual messaging, scattered contact lists, or uncoordinated workflows. Managing approved message templates, attaching media assets, scheduling campaigns, and keeping subscription access organized requires a dedicated operational layer.
-
-SendNexa brings those core workflows into one focused web application—combining campaign creation, audience management, template handling, scheduling, and billing management on top of the official Meta WhatsApp Cloud API.
+**SendNexa** brings the full WhatsApp Business workflow into one focused workspace:
+- **Direct Meta Cloud API connection:** Businesses connect their own WhatsApp Business Accounts (WABA) through official Meta Embedded Signupâ€”no grey-market automation or unofficial APIs.
+- **Transparent SaaS pricing:** SendNexa charges a flat workspace subscription fee; WhatsApp messaging charges are billed directly by Meta with zero markup from SendNexa.
+- **Built for opt-in compliance & reliability:** Clean E.164 contact normalization, Meta-approved message templates, background campaign execution, and real-time webhook status tracking.
 
 ---
 
-## Core Capabilities
+## Product Capabilities
 
-| Capability | Description |
-| --- | --- |
-| **WhatsApp Campaign Management** | Create, organize, and oversee outbound WhatsApp marketing campaigns from a unified dashboard. |
-| **Contact & Audience Management** | Maintain structured contact records and organize audiences for targeted campaign delivery. |
-| **WhatsApp Template Management** | Manage WhatsApp message templates aligned with Meta WhatsApp Business Platform requirements. |
-| **Media-Supported Template Messages** | Support template messages that include media components alongside message text. |
-| **Campaign Scheduling & Management** | Schedule campaigns ahead of time and manage campaign lifecycle from a central workspace. |
-| **Billing & Subscription Management** | Integrated subscription and billing workflows powered by Razorpay. |
-| **Meta WhatsApp Business Platform Integration** | Built directly on the official Meta WhatsApp Cloud API for compliant business messaging. |
+Every module below is live in production at [sendnexa.vercel.app](https://sendnexa.vercel.app):
 
-For a detailed breakdown of verified capabilities, see [docs/FEATURES.md](docs/FEATURES.md).
+| Module | What It Does |
+| :--- | :--- |
+| **Overview** | Unified workspace command center showing live WhatsApp connection status, trial/plan status, contact usage, and quick campaign actions. |
+| **Contacts** | Opt-in contact directory with CSV & Excel (`.xlsx`) bulk imports, automatic E.164 phone normalization, deduplication, custom contact lists, tags, and saved audience segments. |
+| **WhatsApp API** | Official Meta Embedded Signup onboarding, encrypted credential management, phone number registration, webhook health verification, and test message sending. |
+| **Message Templates** | Create, sync, and manage Meta-approved templates with rich media headers (image, video, PDF), interactive CTA/quick-reply buttons, and a live WhatsApp message preview. |
+| **Campaigns** | End-to-end campaign builder supporting list/segment targeting, dynamic template variable mapping, media attachments, immediate or scheduled sends, real-time delivery status tracking, and automatic 30-day retention cleanup. |
+| **Analytics** | Campaign delivery, read, and failure performance visibility powered by live WhatsApp webhook status updates. |
+| **Billing & Entitlements** | 5-day free trial (500 contacts, no card required, no auto-charge) plus Razorpay-powered Starter, Growth, and Business plans with server-side entitlement enforcement and read-only data preservation on expiry. |
+| **Settings & Notifications** | Workspace profile management, account settings, and in-app notifications for campaign and billing events. |
+
+See [docs/FEATURES.md](./docs/FEATURES.md) for the complete module-by-module breakdown.
+
+---
+
+## Subscription Plans
+
+SendNexa offers a **5-day free trial** (up to **500 contacts**, no payment card required, no automatic charges on expiry) followed by three transparent plans:
+
+| Plan | Monthly | Yearly | Contact Allowance |
+| :--- | :---: | :---: | :--- |
+| **Starter** | â‚¹499 / mo | â‚¹4,790 / yr | Up to 2,500 contacts |
+| **Growth** *(Most Popular)* | â‚¹999 / mo | â‚¹9,590 / yr | Up to 20,000 contacts |
+| **Business** | â‚¹1,499 / mo | â‚¹14,390 / yr | Unlimited contacts |
+
+> **Note on Meta messaging charges:** WhatsApp messaging charges are determined and billed directly by Meta. SendNexa does not collect or include Meta's WhatsApp messaging charges in its subscription fees.
 
 ---
 
 ## Technology Stack
 
-SendNexa is built with a modern, cloud-native web stack:
-
-| Layer | Technology |
-| --- | --- |
-| **Frontend Framework** | [Next.js](https://nextjs.org/) |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) |
-| **Database & Authentication** | [Supabase](https://supabase.com/) |
-| **Messaging Platform** | [Meta WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api) |
-| **Billing & Subscriptions** | [Razorpay](https://razorpay.com/) |
-| **Hosting & Deployment** | [Vercel](https://vercel.com/) |
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js `16.4` (App Router), React `19.3`, TypeScript, Tailwind CSS `4`, Framer Motion, Lucide React (`Plus Jakarta Sans` & `Inter`) |
+| **Backend & Auth** | Next.js Server Actions & Route Handlers, Supabase Auth, PostgreSQL with Row-Level Security (RLS) |
+| **Messaging** | Official Meta WhatsApp Business Cloud API (Embedded Signup, Templates, Media Upload & Webhooks) |
+| **Payments** | Razorpay Checkout & HMAC-SHA256 verified Webhooks |
+| **Data Utilities** | SheetJS (`xlsx`) for Excel/CSV imports, `libphonenumber-js` for international E.164 normalization |
+| **Deployment** | Vercel |
 
 ---
 
 ## High-Level Architecture
 
-At a high level, SendNexa separates the web experience, application API layer, managed data/auth services, external messaging platform, and billing provider:
-
 ```mermaid
 flowchart LR
-    User["Business User"] --> Web["Next.js Web App<br/>(Hosted on Vercel)"]
-    Web --> API["Application API Layer"]
-    API --> Supabase["Supabase<br/>(Database & Authentication)"]
-    API --> Meta["Meta WhatsApp<br/>Cloud API"]
-    API --> Razorpay["Razorpay<br/>(Billing & Subscriptions)"]
+    User["Business User\n(Web Dashboard)"] --> NextApp["SendNexa Web App\n(Next.js 16 on Vercel)"]
+    NextApp --> Supabase["Supabase\n(Auth + PostgreSQL RLS)"]
+    NextApp --> MetaAPI["Meta WhatsApp\nBusiness Cloud API"]
+    MetaAPI -- "Signed Delivery &\nTemplate Webhooks" --> NextApp
+    NextApp --> Razorpay["Razorpay\nCheckout & Subscriptions"]
+    Razorpay -- "Signed Billing\nWebhooks" --> NextApp
 ```
 
-For a broader overview of each layer and its responsibilities, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+For a deeper high-level walkthrough of how requests, background campaign dispatch, and webhooks fit together, see [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/SECURITY.md](./docs/SECURITY.md).
 
 ---
 
-## Screenshots
+## Product Status
 
-Genuine product screenshots will be added to this section as they are prepared for public release.
-
-| View | Preview |
-| --- | --- |
-| **Dashboard & Overview** | _Placeholder — genuine screenshot to be supplied (`assets/screenshots/dashboard.png`)_ |
-| **Campaign Builder** | _Placeholder — genuine screenshot to be supplied (`assets/screenshots/campaigns.png`)_ |
-| **Contacts & Audiences** | _Placeholder — genuine screenshot to be supplied (`assets/screenshots/contacts.png`)_ |
-| **Templates & Media** | _Placeholder — genuine screenshot to be supplied (`assets/screenshots/templates.png`)_ |
-| **Billing & Subscriptions** | _Placeholder — genuine screenshot to be supplied (`assets/screenshots/billing.png`)_ |
+- **Production Live:** Deployed and accessible at [https://sendnexa.vercel.app](https://sendnexa.vercel.app).
+- **Meta WhatsApp Integration:** Live Embedded Signup, template lifecycle sync, campaign delivery, and webhook status tracking.
+- **Billing & Webhooks:** Razorpay Checkout, server-side signature verification, idempotent webhook processing, and 5-day trial / subscription entitlement enforcement are live in production.
 
 ---
 
-## Getting Started
+## Brand Identity
 
-This repository is a **public product showcase**, not the deployable source code repository. There are no packages to install or local servers to run here.
+<p align="left">
+  <img src="./assets/sendnexa-logo.png" alt="SendNexa Official Logo" width="64" align="left" style="margin-right: 16px;" />
+  <strong>SendNexa â€” WhatsApp Suite</strong><br />
+  Dark-first Material 3 Expressive-inspired interface built on Deep Midnight (<code>#06141B</code>), Elevated Slate (<code>#11212D</code>), Brand Blue (<code>#1D59BB</code> / <code>#76B9FF</code>), and Gold CTA accents (<code>#FEBD19</code> / <code>#FEF3B3</code>).
+</p>
 
-To explore SendNexa:
-
-1. **Visit the live product:** [https://sendnexa.vercel.app](https://sendnexa.vercel.app)
-2. **Read the product documentation:**
-   - [Features Overview](docs/FEATURES.md)
-   - [High-Level Architecture](docs/ARCHITECTURE.md)
-   - [Security & Responsible Disclosure](docs/SECURITY.md)
+<br clear="left" />
 
 ---
 
-## Project Status
+## Documentation
 
-SendNexa is **production launched** and publicly accessible at [https://sendnexa.vercel.app](https://sendnexa.vercel.app).
-
----
-
-## Creator
-
-Designed and developed by **Abdul Hannan Ayaz**.
-
-- **GitHub:** [https://github.com/hannanayaz](https://github.com/hannanayaz)
-- **Live Product:** [https://sendnexa.vercel.app](https://sendnexa.vercel.app)
+- [**Features Guide**](./docs/FEATURES.md) â€” Detailed overview of all eight live dashboard modules and billing tiers.
+- [**System Architecture**](./docs/ARCHITECTURE.md) â€” High-level platform architecture and integration flows.
+- [**Security Overview**](./docs/SECURITY.md) â€” Authentication, encryption, webhook verification, and tenant isolation principles.
 
 ---
 
-## Feedback & Contributions
+## Licensing & Source Availability
 
-Because this repository does not host the proprietary application source code, pull requests for product code cannot be accepted here.
+This repository is the **official public showcase** for **SendNexa**. The production application source code is proprietary and maintained in a private repository.
 
-However, product feedback, feature suggestions, and documentation improvements are welcome:
-
-- Open an issue in this repository: [GitHub Issues](https://github.com/hannanayaz/sendnexa/issues)
-- For security-related reports, please review [docs/SECURITY.md](docs/SECURITY.md) first rather than posting sensitive details publicly.
+**Copyright &copy; 2026 Abdul Hannan Ayaz. All Rights Reserved.**
+No part of the SendNexa brand, design system, or proprietary application may be copied, redistributed, or used to build competing commercial services without prior written permission.
 
 ---
 
-## Suggested GitHub Topics
-
-`sendnexa` `whatsapp-marketing` `whatsapp-cloud-api` `meta-whatsapp` `saas` `nextjs` `typescript` `tailwindcss` `supabase` `razorpay` `vercel`
-
----
-
-## License
-
-Copyright &copy; 2026 Abdul Hannan Ayaz. All rights reserved.
-
-This showcase repository and the SendNexa product are proprietary. See [LICENSE](LICENSE) for details.
+<div align="center">
+  Built by <strong>Abdul Hannan Ayaz</strong> &nbsp;&middot;&nbsp; <a href="https://sendnexa.vercel.app">https://sendnexa.vercel.app</a>
+</div>

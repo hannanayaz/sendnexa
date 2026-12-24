@@ -1,70 +1,60 @@
-# Architecture Overview
+# SendNexa — High-Level Architecture
 
-This document provides a high-level architectural overview of **SendNexa**. It is intended for product transparency and technical context only and intentionally omits internal implementation details, database schemas, credentials, and security-sensitive configurations.
+This document outlines the high-level architecture of **SendNexa** without exposing private database schemas, credentials, or internal operational identifiers.
 
 ---
 
-## High-Level System Diagram
+## System Overview
 
 ```mermaid
 flowchart TB
-    User["Business Users (Web Browser)"]
-
-    subgraph Vercel["Vercel Platform"]
-        Frontend["Next.js Frontend<br/>(TypeScript & Tailwind CSS)"]
-        Backend["Backend & API Layer<br/>(Server-Side Operations)"]
+    subgraph Client["Client Layer"]
+        Browser["Next.js App Router UI\n(React 19, Tailwind CSS 4, Framer Motion)"]
     end
 
-    subgraph Data["Managed Data & Identity"]
-        Supabase["Supabase<br/>(Database & Authentication)"]
+    subgraph App["Application Layer (Vercel)"]
+        ServerActions["Next.js Server Actions\n(Auth, Contacts, Templates, Campaigns, Billing)"]
+        WebhookRoutes["Signed Webhook Endpoints\n(WhatsApp Cloud API & Razorpay)"]
+        WorkerRoutes["Background Campaign\nScheduler & Dispatch Worker"]
     end
 
-    subgraph Integrations["External Platforms"]
-        Meta["Meta WhatsApp Cloud API<br/>(Messaging & Templates)"]
-        Razorpay["Razorpay<br/>(Billing & Subscriptions)"]
+    subgraph Data["Data & Auth Layer"]
+        Supabase["Supabase\n(Authentication + PostgreSQL with RLS)"]
     end
 
-    User --> Frontend
-    Frontend --> Backend
-    Backend --> Supabase
-    Backend --> Meta
-    Backend --> Razorpay
+    subgraph External["External Integrations"]
+        Meta["Meta WhatsApp Business Cloud API"]
+        Razorpay["Razorpay Payment Gateway"]
+    end
+
+    Browser --> ServerActions
+    ServerActions --> Supabase
+    ServerActions --> Meta
+    ServerActions --> Razorpay
+    WorkerRoutes --> Supabase
+    WorkerRoutes --> Meta
+    Meta -- "HMAC-SHA256 Signed Events" --> WebhookRoutes
+    Razorpay -- "HMAC-SHA256 Signed Events" --> WebhookRoutes
+    WebhookRoutes --> Supabase
 ```
 
 ---
 
-## Architectural Layers
+## Core Architectural Pillars
 
-### 1. Frontend Application
+### 1. Full-Stack Next.js App Router Application
+- Built on **Next.js 16.4** and **React 19.3** with strict TypeScript.
+- Authenticated dashboard mutations run through server-side Next.js Server Actions, while external callbacks (Meta webhooks, Razorpay webhooks, and background campaign workers) run on isolated Route Handlers.
 
-The user interface is built with **Next.js**, **TypeScript**, and **Tailwind CSS**. It delivers the browser-based workspace where business users manage campaigns, contacts, audiences, message templates, scheduling, and subscription settings.
+### 2. Multi-Tenant Data & Authentication (Supabase)
+- **Supabase Auth** manages user sessions and route protection via server-side session middleware.
+- **PostgreSQL with Row-Level Security (RLS)** enforces strict per-workspace data isolation across contacts, lists, segments, templates, campaigns, notifications, and subscriptions.
 
-### 2. Backend & API Layer
+### 3. Official Meta WhatsApp Cloud API Integration
+- Workspaces connect their own WhatsApp Business Accounts using Meta Embedded Signup.
+- Outbound campaign delivery uses a lease-based background worker model so scheduled and high-volume sends execute reliably without blocking the user interface.
+- Inbound WhatsApp webhooks process message delivery/read/failure updates and template status changes idempotently with monotonic state progression.
 
-Server-side application logic runs within the Next.js backend and API layer. This layer coordinates user actions, validates requests, interacts with the database and authentication provider, and communicates with external third-party platforms (Meta and Razorpay).
-
-### 3. Database & Authentication (Supabase)
-
-**Supabase** provides managed relational data storage and user authentication. Application records—such as campaign metadata, contacts, audiences, templates, and account states—are persisted in Supabase, while authentication handles user sign-in and session management.
-
-> Internal table structures, SQL migrations, and access policies are proprietary and are not published in this showcase repository.
-
-### 4. Meta WhatsApp Integration
-
-Outbound messaging and template-based communications are powered by the official **Meta WhatsApp Cloud API**. Integrating through the official Business Platform enables structured campaign messaging and media-supported template delivery without relying on unofficial automation tools.
-
-### 5. Billing & Subscriptions (Razorpay)
-
-Subscription plans and payment workflows are integrated with **Razorpay**. This separates payment processing and billing lifecycle events from core messaging operations, allowing customers to manage their subscriptions cleanly through a dedicated payment provider.
-
-### 6. Hosting & Deployment (Vercel)
-
-The production web application is hosted on **Vercel**, providing managed deployment, global edge delivery for static assets, and seamless support for Next.js applications.
-
----
-
-## Related Documentation
-
-- [Product Overview & README](../README.md)
-- [Features Overview](FEATURES.md)
-- [Security & Responsible Disclosure](SECURITY.md)
+### 4. Razorpay Billing & Entitlement Engine
+- Subscription checkout creates server-signed Razorpay orders, verifies Checkout callbacks server-side, and reconciles asynchronous payment events (`payment.authorized`, `payment.captured`, `order.paid`, `payment.failed`) through an idempotent webhook handler.
+- A centralized server-side entitlement resolver evaluates trial windows, active paid periods, and contact limits on every protected mutation—ensuring failed payments never disrupt an active subscription and expired workspaces transition cleanly to read-only access.
